@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<title>Annu's Love Story</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lora&display=swap" rel="stylesheet">
+<style>
+/* Layout: a single book page centered, Back/Next below. Single look: wine cover, paper page. */
+:root{--bg:#2d1230;--paper:#fff7ec;--ink:#4b1f3f;--rose:#c92f64;--gold:#e8b96a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--paper);font:17px/1.7 Lora,Georgia,serif;text-align:center}
+main{max-width:430px;margin:0 auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#page{min-height:470px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 24px;background:var(--paper);color:var(--ink);border-radius:6px 18px 18px 6px;border-left:12px solid var(--gold);box-shadow:0 18px 40px #0007;transform-origin:left center}
+#page.flip{animation:flip .6s ease}
+@keyframes flip{from{transform:perspective(900px) rotateY(-70deg)}to{transform:none}}
+.icon{font-size:3.4rem;line-height:1.2}
+h1{font:700 2.4rem/1.15 Caveat,cursive;color:var(--rose);margin:0;text-wrap:balance}
+p{margin:0;white-space:pre-line}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+button{font:inherit;padding:10px 20px;border:0;border-radius:30px;background:var(--gold);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#page.flip{animation:none}}
+</style>
+<main>
+<article id="page" aria-live="polite">
+  <div class="icon" id="icon"></div><h1 id="head"></h1><p id="text"></p>
+</article>
+<nav><button id="back">← Back</button><span id="num"></span><button id="next">Next →</button></nav>
+</main>
+<script>
+// ===== EDIT YOUR STORY HERE: [emoji, heading, text] =====
+const PAGES = [
+ ["📖","For Annu","A little story, made only for you.\n6th December\n\nTap Next to open it."],
+ ["🏫","Class 7","This is where we met.\nThe first page of our story."],
+ ["💌","Class 8","The year we confessed our love.\nAnd our story became \"us\"."],
+ ["🥟","Our First Date","Class 11.\nSamosa, rasgulla, and you.\nSpicy and sweet, just like us 😄"],
+ ["💕","7 Years of Us","Seven years together.\nAnd I still love you the most."],
+ ["😜","A Small Confession","I may irritate you.\nI may annoy you.\nBut nobody loves you more than I love you."],
+ ["🌍","The Distance","Right now we're far apart, and I can't be with you.\nBut you're still close to my heart."],
+ ["🤗","The Next Chapter","I'm going to meet you soon.\nUntil then, keep this virtual hug with you."],
+ ["🎂","Happy Birthday, Annu!","I wish you all the happiness you deserve.\n\nYours, Abhi ❤️"],
+ ["✨","To Be Continued…","Our story isn't over yet."]
+];
+// ========================================================
+const $ = id => document.getElementById(id);
+let i = 0;
+function render(){
+  const [a,b,c] = PAGES[i];
+  $('icon').textContent = a; $('head').textContent = b; $('text').textContent = c;
+  $('num').textContent = (i+1) + ' / ' + PAGES.length;
+  $('back').disabled = i === 0;
+  $('next').textContent = i === PAGES.length-1 ? 'Read again ↻' : 'Next →';
+}
+function turn(n){ i = n; render(); const p=$('page'); p.classList.remove('flip'); void p.offsetWidth; p.classList.add('flip'); }
+$('next').onclick = () => turn((i+1) % PAGES.length);
+$('back').onclick = () => turn(Math.max(0,i-1));
+render();
+</script>
+</body>
+</html>
